@@ -1,0 +1,1503 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ko"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;사이버 퐁 (Cyber Pong) - 기명이 똥구 에디션&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tailwind CSS for modern adaptive layouts --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- FontAwesome Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Google Fonts Inter --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Tone.js for high fidelity synth SFX --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #06070d;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overscroll-behavior: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Shimmer animation for Fever/Fire borders */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes border-glow {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.6)); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { filter: drop-shadow(0 0 15px rgba(239, 68, 68, 0.9)); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.fever-border-active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: border-glow 1.5s infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="flex flex-col items-center justify-center min-h-screen text-gray-200 overflow-hidden px-4"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main Game Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="relative w-full max-w-[960px] aspect-[16/9] bg-[#0b0c10] rounded-2xl border border-gray-800 shadow-2xl overflow-hidden flex flex-col"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Header Controls &amp; Scores --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between px-4 md:px-6 py-2 md:py-3 bg-[#0f111a] border-b border-gray-900 z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Left Info: Home &amp; Theme name --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="btn-home-top" class="px-3 h-8 md:h-10 flex items-center justify-center gap-1.5 bg-[#171923] border border-gray-800 rounded-xl hover:border-emerald-400 transition-all text-xs md:text-sm text-gray-400 hover:text-emerald-400" title="메인 메뉴로"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-house"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="hidden sm:inline font-bold"&gt;홈으로&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span id="theme-indicator" class="text-xs font-semibold px-2 py-1 rounded bg-gray-800/60 border border-gray-700 uppercase tracking-widest text-cyan-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>번개 테마</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Central Live Scores --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-4 font-black"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-[10px] text-gray-500 block leading-none"&gt;PLAYER 1&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="p1-score-disp" class="text-xl md:text-3xl text-cyan-400 font-mono tracking-wider"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-gray-600 text-lg md:text-2xl font-normal"&gt;:&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="p2-label" class="text-[10px] text-gray-500 block leading-none"&gt;PLAYER 2&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span id="p2-score-disp" class="text-xl md:text-3xl text-pink-500 font-mono tracking-wider"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Right Controls: Playback, Sound --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="btn-audio" class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center bg-[#171923] border border-gray-800 rounded-xl hover:border-violet-400 transition-all text-xs md:text-sm text-gray-400 hover:text-violet-400" title="소리 켜기/끄기"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-volume-high" id="audio-icon"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="btn-pause" class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center bg-[#171923] border border-gray-800 rounded-xl hover:border-cyan-400 transition-all text-xs md:text-sm text-gray-400 hover:text-cyan-400" title="일시정지"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fa-solid fa-pause" id="pause-icon"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Canvas Wrap Area --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative flex-1 bg-black overflow-hidden" id="canvas-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;canvas id="gameCanvas" class="w-full h-full block" width="960" height="540"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Dynamic Fire/Neon Overlay Frame (Triggered when fever active) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="fever-frame" class="absolute inset-0 pointer-events-none border-0 transition-all duration-300"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Start / Settings Screen Overlay --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="start-overlay" class="absolute inset-0 bg-black/95 flex flex-col items-center justify-center p-4 z-20 overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="max-w-xl w-full text-center space-y-5 my-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Title Graphic --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h1 class="text-3xl md:text-5xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-500 to-yellow-400 uppercase"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>CYBER PONG</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs md:text-sm text-gray-400 uppercase tracking-widest font-semibold"&gt;태극과 오행의 5대 테마 &amp; 10랠리 피버 파이어!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Step 1: Main Panel (Theme Selector &amp; Mode Selector) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="panel-main" class="space-y-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Theme Select Grid --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;label class="text-[11px] font-bold text-gray-500 uppercase tracking-wider block"&gt;원하는 전장 테마 선택&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="grid grid-cols-5 gap-2" id="theme-selector-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button data-theme="lightning" class="theme-btn py-2.5 px-1 rounded-xl bg-[#131520] border-2 border-cyan-500/80 text-cyan-400 flex flex-col items-center gap-1.5 transition-all transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i class="fa-solid fa-bolt text-lg"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] font-bold"&gt;번개&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button data-theme="forest" class="theme-btn py-2.5 px-1 rounded-xl bg-[#11131a] border-2 border-transparent text-gray-400 flex flex-col items-center gap-1.5 transition-all transform hover:scale-105 hover:text-emerald-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i class="fa-solid fa-tree text-lg"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] font-bold"&gt;숲&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button data-theme="korea" class="theme-btn py-2.5 px-1 rounded-xl bg-[#11131a] border-2 border-transparent text-gray-400 flex flex-col items-center gap-1.5 transition-all transform hover:scale-105 hover:text-red-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-base font-bold leading-none"&gt;🇰🇷&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] font-bold"&gt;대한민국&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button data-theme="fire" class="theme-btn py-2.5 px-1 rounded-xl bg-[#11131a] border-2 border-transparent text-gray-400 flex flex-col items-center gap-1.5 transition-all transform hover:scale-105 hover:text-orange-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i class="fa-solid fa-fire text-lg"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] font-bold"&gt;불&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button data-theme="rain" class="theme-btn py-2.5 px-1 rounded-xl bg-[#11131a] border-2 border-transparent text-gray-400 flex flex-col items-center gap-1.5 transition-all transform hover:scale-105 hover:text-blue-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i class="fa-solid fa-cloud-showers-heavy text-lg"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span class="text-[10px] font-bold"&gt;비&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Mode Options Buttons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-col sm:flex-row gap-3 pt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="selectGameMode('pve')" class="flex-1 py-3 md:py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-bold text-sm md:text-base shadow-lg shadow-blue-500/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-robot"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>1인용 (AI 대결)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="selectGameMode('pvp')" class="flex-1 py-3 md:py-4 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white rounded-xl font-bold text-sm md:text-base shadow-lg shadow-pink-500/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-user-group"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>2인용 (로컬 대결)</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Step 2: AI Difficulty Selection (Shown when PVE clicked) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="panel-ai-difficulty" class="hidden space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-lg md:text-xl font-bold text-white flex items-center justify-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-sliders text-cyan-400"&gt;&lt;/i&gt; AI 난이도 설정</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-xs text-gray-400"&gt;상대방 컴퓨터의 두뇌 수준을 설정하세요.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 pt-2 justify-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="setAiDifficulty('easy')" class="py-2.5 px-1 bg-[#131520] border border-gray-800 rounded-xl text-xs font-bold text-emerald-400 hover:bg-emerald-950/20 hover:border-emerald-500 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>쉬움</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="setAiDifficulty('medium')" class="py-2.5 px-1 bg-[#131520] border border-gray-800 rounded-xl text-xs font-bold text-yellow-400 hover:bg-yellow-950/20 hover:border-yellow-500 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>중간</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="setAiDifficulty('hard')" class="py-2.5 px-1 bg-[#131520] border border-gray-800 rounded-xl text-xs font-bold text-orange-400 hover:bg-orange-950/20 hover:border-orange-500 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>어려움</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="setAiDifficulty('super')" class="py-2.5 px-1 bg-[#131520] border border-gray-800 rounded-xl text-xs font-bold text-red-500 hover:bg-red-950/20 hover:border-red-500 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>슈퍼 어려움</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="setAiDifficulty('poop')" class="py-2.5 px-1 bg-[#23150d] border border-amber-600 rounded-xl text-xs font-bold text-amber-500 hover:bg-amber-950/40 hover:border-amber-500 transition-all flex flex-col items-center justify-center gap-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="flex items-center gap-1 text-yellow-500 font-extrabold text-xs"&gt;똥 냄새 💩&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[9px] text-amber-500 font-normal"&gt;오토가스 방출&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button onclick="setAiDifficulty('butt')" class="col-span-2 sm:col-span-1 py-2.5 px-1 bg-gradient-to-r from-red-900 to-amber-800 border-2 border-red-500 rounded-xl text-xs font-black text-yellow-300 hover:scale-105 active:scale-95 transition-all flex flex-col items-center justify-center gap-0.5 animate-bounce" title="절대 이길 수 없는 미지의 궁극 난이도"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="flex items-center gap-1 text-red-400 font-extrabold text-sm"&gt;기명이 똥구 🍑&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-[8px] text-yellow-100 font-bold tracking-tighter"&gt;절대 이길 수 없음 🚫&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="backToMainSelection()" class="text-xs text-gray-500 hover:text-gray-300 underline block mx-auto pt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="fa-solid fa-arrow-left mr-1"&gt;&lt;/i&gt; 이전 대전방식 선택으로</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Step 3: Instructions Modal (Touch / Keys guide with Skip button) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div id="panel-instructions" class="hidden bg-[#0f111a] border border-gray-800 p-5 rounded-2xl text-center space-y-4 shadow-2xl relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="text-base md:text-lg font-bold text-cyan-400 flex items-center justify-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-mobile-screen-button"&gt;&lt;/i&gt; 모바일 조작계 안내</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-xs text-gray-400"&gt;모바일 장치와 태블릿에서도 완벽하게 즐길 수 있습니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Descriptive visual panel for Drag controls --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-black/50 p-3.5 rounded-xl text-left text-xs text-gray-300 space-y-2.5 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded text-[10px] font-bold"&gt;터치&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;화면의 **좌측 절반(P1)** / **우측 절반(P2)** 영역을 터치 드래그하여 패들을 즉각 1:1로 부드럽게 제어합니다.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="bg-pink-500/20 text-pink-300 px-1.5 py-0.5 rounded text-[10px] font-bold"&gt;키보드&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="space-y-1 text-gray-400 text-[11px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div&gt;• &lt;strong&gt;P1 (왼쪽)&lt;/strong&gt;: &lt;span class="bg-gray-800 px-1 rounded"&gt;W&lt;/span&gt;(위) / &lt;span class="bg-gray-800 px-1 rounded"&gt;S&lt;/span&gt;(아래) 또는 &lt;span class="bg-gray-800 px-1 rounded"&gt;D&lt;/span&gt; (오토스윙 왕복!)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div&gt;• &lt;strong&gt;P2 (오른쪽)&lt;/strong&gt;: &lt;span class="bg-gray-800 px-1 rounded"&gt;▲&lt;/span&gt; / &lt;span class="bg-gray-800 px-1 rounded"&gt;▼&lt;/span&gt; 또는 &lt;span class="bg-gray-800 px-1 rounded"&gt;▶ (오른쪽 화살표)&lt;/span&gt; (오토스윙!)&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-start gap-2 border-t border-gray-800 pt-2 text-[11px] text-yellow-400 font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;i class="fa-solid fa-fire text-orange-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span&gt;주의: 10랠리가 지나면 전장에 테마별 격렬한 피버 상태가 가동됩니다!&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- Beautiful neon CTA Skip button to start game instantly --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="startGame()" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-black uppercase text-sm rounded-xl shadow-lg shadow-emerald-500/20 transform active:scale-[0.98] transition-all flex items-center justify-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span&gt;경기 시작하기 (SKIP ⏩)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Ingame Interstitial State Modals (Paused / Winner Announcement) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="game-overlay-state" class="hidden absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-4 z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 id="overlay-title" class="text-4xl font-extrabold italic tracking-tight uppercase text-cyan-400"&gt;PAUSED&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p id="overlay-msg" class="text-xs md:text-sm text-gray-400 max-w-sm mx-auto"&gt;계속 플레이하려면 화면을 터치하거나 일시정지 해제 버튼을 눌러주세요.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-center gap-3 pt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button id="overlay-btn-action" onclick="resumeGame()" class="px-5 py-2.5 bg-cyan-500 text-black font-bold text-xs rounded-xl hover:bg-cyan-400 transition-colors uppercase"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>계속하기</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="goToMenu()" class="px-5 py-2.5 bg-gray-800 text-gray-300 font-bold text-xs rounded-xl hover:bg-gray-700 transition-colors uppercase"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>처음으로</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Instructions Bottom bar helper on Desktop --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="text-center mt-3 text-[11px] text-gray-500 space-y-1 select-none pointer-events-none hidden sm:block"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;💡 P1: &lt;span class="bg-gray-900 px-1 rounded"&gt;W&lt;/span&gt; / &lt;span class="bg-gray-900 px-1 rounded"&gt;S&lt;/span&gt; | P2: &lt;span class="bg-gray-900 px-1 rounded"&gt;▲&lt;/span&gt; / &lt;span class="bg-gray-900 px-1 rounded"&gt;▼&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;💡 편안한 원키 자동 왕복 기법: &lt;strong class="text-cyan-400"&gt;P1은 D키&lt;/strong&gt;, &lt;strong class="text-pink-400"&gt;P2는 오른쪽 화살표 키(▶)&lt;/strong&gt;를 꾹 누르고 있으면 자동 왕복합니다.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Sound Engine Configurations using Tone.js Synth</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let synth;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let soundEnabled = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initSynth() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!synth) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Create basic monophonic synthesizer with soft vibrato</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>synth = new Tone.Synth({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>oscillator: { type: "triangle" },</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>envelope: {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>attack: 0.005,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>decay: 0.1,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>sustain: 0.1,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>release: 0.1</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}).toDestination();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Tone.start();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>soundEnabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updateAudioButtonState();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.warn("Tone.js Audio context initialization bypassed/unsupported.");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Play synth sound effects based on game events</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function playSound(type) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!synth || !soundEnabled) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Tone.start();</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// If "Gi-myeong's Butt/Poop" mode is active and bouncing, play wet explosive fart sound!</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (type === 'bounce' &amp;&amp; game.mode === 'pve' &amp;&amp; (AI_SPEED_FACTOR === 1.0 || AI_SPEED_FACTOR === 0.52)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const now = Tone.now();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const oldType = synth.oscillator.type;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Create wet multi-stage explosive fart using custom pitch sweep</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>synth.oscillator.type = "sawtooth";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (AI_SPEED_FACTOR === 1.0) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>// Double wet explosive fart for absolute butt mode</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.triggerAttackRelease("E2", "4n", now);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.frequency.rampTo("C1", 0.35, now);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>if (synth) {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>synth.triggerAttackRelease("D2", "8n");</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>synth.frequency.rampTo("B0", 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}, 120);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>// Regular poop mode fart</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.triggerAttackRelease("G2", "8n", now);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.frequency.rampTo("C1", 0.15, now);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Restore oscillator type after playing</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (synth) synth.oscillator.type = oldType;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}, 400);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (type === 'bounce') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>synth.triggerAttackRelease(game.theme === 'korea' ? "E5" : "C5", "8n");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (type === 'wall') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>synth.triggerAttackRelease(game.theme === 'korea' ? "A4" : "G4", "8n");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (type === 'score') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const now = Tone.now();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (game.theme === 'korea') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.triggerAttackRelease("A4", "16n", now);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.triggerAttackRelease("C5", "16n", now + 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.triggerAttackRelease("E5", "16n", now + 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.triggerAttackRelease("C5", "16n", now);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.triggerAttackRelease("E5", "16n", now + 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>synth.triggerAttackRelease("G5", "16n", now + 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (type === 'fever') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const now = Tone.now();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>synth.triggerAttackRelease("A5", "4n", now);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>synth.triggerAttackRelease("B5", "4n", now + 0.15);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>synth.triggerAttackRelease("C6", "2n", now + 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (err) {}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Standard Screen Setup Constants (Reference Coordinate Mapping)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const baseWidth = 960;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const baseHeight = 540;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Difficulty variables</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const AI_SPEEDS = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>easy: 0.08,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>medium: 0.16,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>hard: 0.24,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>super: 0.35,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>poop: 0.52,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>butt: 1.0 // Unwinnable perfect tracker ("Gi-myeong's Butt")</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let AI_SPEED_FACTOR = AI_SPEEDS.medium;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Core dynamic game engine structure</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const DEFAULT_SPEED = 7;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const MAX_BALL_SPEED = 24;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const game = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>state: 'menu', // menu, aiSelect, tutorial, play, paused, over</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mode: 'pve', // pve, pvp</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: 'lightning', // lightning, forest, korea, fire, rain</p>
+<p class="p1"><span class="Apple-converted-space">            </span>p1Score: 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>p2Score: 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>screenShake: 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>particles: [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>weatherParticles: [], // Ambient environmental drops, leaves, lightning flashes</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ripples: [], // Specific to rain water ripples</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lightningBolts: [], // Array of lightning bolt objects</p>
+<p class="p1"><span class="Apple-converted-space">            </span>floatingTexts: [], // For funny taunt texts in Butt Mode</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rallyCount: 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isFireMode: false, // Refers to the "10-Rally Fever mode"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>p1: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>x: 24,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y: 220,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>w: 14,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>h: 90,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dy: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>speed: 10,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color: '#00f2fe',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>direction: 1 // 1: Down, -1: Up (For D-key auto swing)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>p2: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>x: 922,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y: 220,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>w: 14,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>h: 90,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dy: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>speed: 10,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color: '#ff007f',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>direction: 1 // 1: Down, -1: Up (For ArrowRight auto swing)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ball: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>x: 480,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>y: 270,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>r: 10,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dx: 5,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>dy: 3,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>speed: DEFAULT_SPEED,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>color: '#ffffff'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Theme Definitions</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const themes = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lightning: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: '번개 테마',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>bg: '#06070f',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverBg: '#131124',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p1Color: '#00f2fe',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Color: '#bd00ff',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ballColor: '#e0f7ff',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>trailColor: 'rgba(0, 242, 254, 0.3)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverColor: '#bf5aff',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverFrame: 'border-cyan-500 shadow-[0_0_25px_rgba(191,90,255,0.8)]'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>forest: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: '숲 테마',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>bg: '#040d08',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverBg: '#091c10',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p1Color: '#10b981',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Color: '#34d399',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ballColor: '#ecfdf5',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>trailColor: 'rgba(16, 185, 129, 0.3)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverColor: '#059669',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverFrame: 'border-emerald-500 shadow-[0_0_25px_rgba(16,185,129,0.8)]'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>korea: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: '대한민국 테마',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>bg: '#08080c',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverBg: '#101018',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p1Color: '#3b82f6', // Blue (Um)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Color: '#ef4444', // Red (Yang)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ballColor: '#ffffff',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>trailColor: 'rgba(255, 255, 255, 0.3)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverColor: '#facc15',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverFrame: 'border-red-500 shadow-[0_0_25px_rgba(239,68,68,0.8)]'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fire: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: '불 테마',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>bg: '#0f0505',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverBg: '#260a0a',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p1Color: '#f97316',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Color: '#ef4444',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ballColor: '#fef08a',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>trailColor: 'rgba(249, 115, 22, 0.3)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverColor: '#ea580c',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverFrame: 'border-orange-500 shadow-[0_0_25px_rgba(249,115,22,0.8)]'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>rain: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: '비 테마',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>bg: '#030914',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverBg: '#0b162a',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p1Color: '#60a5fa',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Color: '#38bdf8',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ballColor: '#f0f9ff',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>trailColor: 'rgba(96, 165, 250, 0.3)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverColor: '#2563eb',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>feverFrame: 'border-blue-500 shadow-[0_0_25px_rgba(96,165,250,0.8)]'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Canvas &amp; Resize Handler</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const canvas = document.getElementById('gameCanvas');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ctx = canvas.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const container = document.getElementById('canvas-container');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Keyboard inputs mapping</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const keys = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>KeyW: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>KeyS: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>KeyD: false, // P1 Auto Swing</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ArrowUp: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ArrowDown: false,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ArrowRight: false // P2 Auto Swing</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('keydown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.code in keys) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>keys[e.code] = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (["ArrowUp", "ArrowDown", "Space"].includes(e.code)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('keyup', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.code in keys) keys[e.code] = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Touch Drag Control mapping variables</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.addEventListener('touchstart', handleTouch, { passive: false });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.addEventListener('touchmove', handleTouch, { passive: false });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.addEventListener('touchend', handleTouchEnd, { passive: false });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.addEventListener('touchcancel', handleTouchEnd, { passive: false });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleTouch(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>initSynth(); // Activate Audio Context on touch input safely</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rect = canvas.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Convert viewport coordinates to game logical coordinates (960x540)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const scaleX = baseWidth / rect.width;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const scaleY = baseHeight / rect.height;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; e.touches.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const touch = e.touches[i];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const relativeX = (touch.clientX - rect.left) * scaleX;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const relativeY = (touch.clientY - rect.top) * scaleY;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Left half of screen controls Player 1, Right half controls Player 2</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (relativeX &lt; baseWidth / 2) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p1.y = relativeY - game.p1.h / 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (game.mode === 'pvp') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.p2.y = relativeY - game.p2.h / 2;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Boundary Clamping</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.p1.y = Math.max(10, Math.min(baseHeight - game.p1.h - 10, game.p1.y));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.mode === 'pvp') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2.y = Math.max(10, Math.min(baseHeight - game.p2.h - 10, game.p2.y));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleTouchEnd(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Theme selection grid triggers</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.querySelectorAll('.theme-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('.theme-btn').forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>b.classList.remove('border-cyan-500/80', 'text-cyan-400');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>b.classList.add('border-transparent', 'text-gray-400');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('border-cyan-500/80', 'text-cyan-400');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('border-transparent', 'text-gray-400');</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.theme = btn.dataset.theme;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>applyThemeChanges();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function applyThemeChanges() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const th = themes[game.theme];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('theme-indicator').innerText = th.name;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const indicator = document.getElementById('theme-indicator');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>indicator.className = `text-xs font-semibold px-2 py-1 rounded bg-gray-800/60 border border-gray-700 uppercase tracking-widest`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.theme === 'lightning') indicator.classList.add('text-cyan-400');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (game.theme === 'forest') indicator.classList.add('text-emerald-400');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (game.theme === 'korea') indicator.classList.add('text-red-400');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (game.theme === 'fire') indicator.classList.add('text-orange-400');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (game.theme === 'rain') indicator.classList.add('text-blue-400');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Set paddle colors unless overwritten by "Gi-myeong's Butt" difficulty</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (AI_SPEED_FACTOR !== 1.0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p1.color = th.p1Color;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2.color = th.p2Color;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p1.color = th.p1Color;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2.color = '#7c2d12'; // Keep poop color</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.color = th.ballColor;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Flush old particles</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.weatherParticles = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.lightningBolts = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function selectGameMode(mode) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>initSynth();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.mode = mode;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (mode === 'pve') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('panel-main').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('panel-ai-difficulty').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.state = 'aiSelect';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('panel-main').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('panel-instructions').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.state = 'tutorial';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function backToMainSelection() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('panel-ai-difficulty').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('panel-main').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.state = 'menu';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setAiDifficulty(diff) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>AI_SPEED_FACTOR = AI_SPEEDS[diff];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const p2Label = document.getElementById('p2-label');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (diff === 'poop') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Label.innerText = "기명이 💩";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Label.className = "text-[10px] text-amber-500 font-extrabold block leading-none tracking-widest animate-pulse";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2.color = '#7c2d12'; // Smelly brown</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (diff === 'butt') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Label.innerText = "기명이 똥구 🍑";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Label.className = "text-[11px] text-red-500 font-black block leading-none tracking-wider animate-bounce";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2.color = '#f97316'; // Vivid orange butt cheeks color</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Label.innerText = "PLAYER 2";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p2Label.className = "text-[10px] text-gray-500 block leading-none";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2.color = themes[game.theme].p2Color; // Restore default</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Move to Instructions view</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('panel-ai-difficulty').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('panel-instructions').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.state = 'tutorial';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function startGame() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('start-overlay').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.state = 'play';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resetRound();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.p1Score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.p2Score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateScoreDOM();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resetRound() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.x = baseWidth / 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.y = baseHeight / 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.speed = DEFAULT_SPEED;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Random diagonal vector launch</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const angle = (Math.random() * 40 - 20) * (Math.PI / 180);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const side = Math.random() &lt; 0.5 ? -1 : 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.dx = Math.cos(angle) * game.ball.speed * side;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.dy = Math.sin(angle) * game.ball.speed;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.rallyCount = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.isFireMode = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('fever-frame').className = "absolute inset-0 pointer-events-none border-0 transition-all duration-300";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateScoreDOM() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('p1-score-disp').innerText = game.p1Score;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('p2-score-disp').innerText = game.p2Score;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function togglePause() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.state === 'play') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.state = 'paused';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('pause-icon').className = "fa-solid fa-play";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('overlay-title').innerText = "PAUSED";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('overlay-msg').innerText = "일시정지 중입니다. 계속 플레이하시려면 계속하기 버튼을 클릭하십시오.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('overlay-btn-action').className = "px-5 py-2.5 bg-cyan-500 text-black font-bold text-xs rounded-xl hover:bg-cyan-400 transition-colors uppercase";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('game-overlay-state').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (game.state === 'paused') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resumeGame();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resumeGame() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.state = 'play';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('pause-icon').className = "fa-solid fa-pause";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('game-overlay-state').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function goToMenu() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.state = 'menu';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('game-overlay-state').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('start-overlay').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('panel-main').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('panel-ai-difficulty').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('panel-instructions').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('pause-icon').className = "fa-solid fa-pause";</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const p2Label = document.getElementById('p2-label');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>p2Label.innerText = "PLAYER 2";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>p2Label.className = "text-[10px] text-gray-500 block leading-none";</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>resetRound();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('btn-pause').addEventListener('click', togglePause);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('btn-home-top').addEventListener('click', goToMenu);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('btn-audio').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!synth) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>initSynth();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>soundEnabled = !soundEnabled;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateAudioButtonState();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateAudioButtonState() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const icon = document.getElementById('audio-icon');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (soundEnabled) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>icon.className = "fa-solid fa-volume-high";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>icon.className = "fa-solid fa-volume-xmark text-red-500";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let lastTime = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const trailHistory = []; // Tracks ball coordinates for glowing trail effect</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function update(dt) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.state !== 'play') return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Handle Screen shaking decaying</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.screenShake &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.screenShake -= dt * 0.08;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (game.screenShake &lt; 0) game.screenShake = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Keyboard Paddles Fallback mapping</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (keys.KeyD) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// P1 Auto Swing: 왔다 갔다 자동 움직임</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p1.y += game.p1.speed * game.p1.direction;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (game.p1.y &lt;= 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p1.y = 10;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p1.direction = 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (game.p1.y &gt;= baseHeight - game.p1.h - 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p1.y = baseHeight - game.p1.h - 10;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p1.direction = -1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (keys.KeyW) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p1.y -= game.p1.speed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (keys.KeyS) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p1.y += game.p1.speed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.p1.y = Math.max(10, Math.min(baseHeight - game.p1.h - 10, game.p1.y));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Right paddle navigation PVE/PVP</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.mode === 'pve') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (AI_SPEED_FACTOR === 1.0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// "기명이 똥구 🍑" 모드: 물리 법칙 무시! 100% 실시간 동기화로 무조건 방어</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p2.y = game.ball.y - game.p2.h / 2;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 스멀스멀 퍼지는 초고밀도 황색/주황색 유독 똥구 가스 방출</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (Math.random() &lt; 0.6) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>x: game.p2.x + Math.random() * game.p2.w,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>y: game.p2.y + Math.random() * game.p2.h,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>dx: -(Math.random() * 4 + 2),</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>dy: (Math.random() - 0.5) * 3,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>r: Math.random() * 8 + 5,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>color: ['#7c2d12', '#b45309', '#f97316', '#78350f'][Math.floor(Math.random() * 4)],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>alpha: 0.9,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>decay: 0.012,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>isEmoji: false</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// 일반 AI 알고리즘</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const targetY = game.ball.y - game.p2.h / 2;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const diff = targetY - game.p2.y;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p2.y += diff * AI_SPEED_FACTOR * (game.ball.dx &gt; 0 ? 1.4 : 0.6) * (game.ball.speed / DEFAULT_SPEED);</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (AI_SPEED_FACTOR === 0.52 &amp;&amp; Math.random() &lt; 0.35) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>// 똥 냄새 모드 전용 냄새 파티클</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>x: game.p2.x + Math.random() * game.p2.w,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>y: game.p2.y + Math.random() * game.p2.h,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>dx: -(Math.random() * 3 + 1),</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>dy: (Math.random() - 0.5) * 2,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>r: Math.random() * 6 + 4,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>color: ['#78350f', '#a16207', '#451a03', '#d97706'][Math.floor(Math.random() * 4)],</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>alpha: 0.8,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>decay: 0.015,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>isEmoji: false</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2.y = Math.max(10, Math.min(baseHeight - game.p2.h - 10, game.p2.y));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (keys.ArrowRight) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// P2 Auto Swing: 왔다 갔다 자동 움직임</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.p2.y += game.p2.speed * game.p2.direction;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (game.p2.y &lt;= 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.p2.y = 10;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.p2.direction = 1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else if (game.p2.y &gt;= baseHeight - game.p2.h - 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.p2.y = baseHeight - game.p2.h - 10;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.p2.direction = -1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (keys.ArrowUp) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.p2.y -= game.p2.speed;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else if (keys.ArrowDown) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.p2.y += game.p2.speed;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2.y = Math.max(10, Math.min(baseHeight - game.p2.h - 10, game.p2.y));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ball Trail record mapping</p>
+<p class="p1"><span class="Apple-converted-space">            </span>trailHistory.push({ x: game.ball.x, y: game.ball.y });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (trailHistory.length &gt; (game.isFireMode ? 16 : 8)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>trailHistory.shift();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ball Physics</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.x += game.ball.dx;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.y += game.ball.dy;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Absolute Butt Mode Safeguard (치팅 무적 시스템)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 만약 공이 기명이 똥구 모드에서 AI 영역을 넘어가 골인되려 하면, 엉덩이 근육으로 튕겨냄</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (AI_SPEED_FACTOR === 1.0 &amp;&amp; game.ball.x + game.ball.r &gt;= game.p2.x - 2) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.x = game.p2.x - game.ball.r - 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>handlePaddleBounce(game.p2);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// 킹받는 대사 팝업 출력</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const funnyTaunts = ["응 안돼~ 💩", "내 똥꼬는 무적이다! 🍑", "어딜 감히! 💨", "뿡뿡뿡!!", "메롱이다 😜", "좌절해라 인간!"];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.floatingTexts.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>x: game.ball.x - 100,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>y: game.ball.y + (Math.random() - 0.5) * 60,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>text: funnyTaunts[Math.floor(Math.random() * funnyTaunts.length)],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alpha: 1.0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>scale: 1.5,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>dy: -1.5,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>color: '#facc15'</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Wall Collisions</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.ball.y - game.ball.r &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.y = game.ball.r;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.dy = -game.ball.dy;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>playSound('wall');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>triggerWallFlashSpark(game.ball.x, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (game.ball.y + game.ball.r &gt;= baseHeight) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.y = baseHeight - game.ball.r;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.dy = -game.ball.dy;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>playSound('wall');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>triggerWallFlashSpark(game.ball.x, baseHeight);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Left Paddle Collision (P1)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.ball.dx &lt; 0 &amp;&amp;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.x - game.ball.r &lt;= game.p1.x + game.p1.w &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.x + game.ball.r &gt;= game.p1.x &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.y &gt;= game.p1.y &amp;&amp;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.y &lt;= game.p1.y + game.p1.h) {</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>handlePaddleBounce(game.p1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Right Paddle Collision (P2)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.ball.dx &gt; 0 &amp;&amp;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.x + game.ball.r &gt;= game.p2.x &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.x - game.ball.r &lt;= game.p2.x + game.p2.w &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.y &gt;= game.p2.y &amp;&amp;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.y &lt;= game.p2.y + game.p2.h) {</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>handlePaddleBounce(game.p2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Scoring Checks</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.ball.x - game.ball.r &lt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p2Score++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>playSound('score');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.screenShake = 15;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>checkVictory();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (game.ball.x + game.ball.r &gt; baseWidth) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// If it somehow scores on P2 in butt mode (which shouldn't happen), award P1</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.p1Score++;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>playSound('score');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.screenShake = 15;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>checkVictory();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Particle Updates</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = game.particles.length - 1; i &gt;= 0; i--) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const p = game.particles[i];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p.x += p.dx;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p.y += p.dy;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>p.alpha -= p.decay;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (p.alpha &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.particles.splice(i, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Floating Text Updates</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = game.floatingTexts.length - 1; i &gt;= 0; i--) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const ft = game.floatingTexts[i];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ft.y += ft.dy;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ft.alpha -= 0.02;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (ft.alpha &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.floatingTexts.splice(i, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ambient environmental updates</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateWeatherEnvironment(dt);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handlePaddleBounce(paddle) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.rallyCount++;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Increment speed</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.speed = Math.min(MAX_BALL_SPEED, game.ball.speed + 0.85);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Compute reflect vector</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const relativeY = game.ball.y - (paddle.y + paddle.h / 2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const normalizedY = relativeY / (paddle.h / 2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const bounceAngle = normalizedY * (Math.PI / 3.5);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dir = (paddle === game.p1) ? 1 : -1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.dx = Math.cos(bounceAngle) * game.ball.speed * dir;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.ball.dy = Math.sin(bounceAngle) * game.ball.speed;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Collision resolution</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (paddle === game.p1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.x = game.p1.x + game.p1.w + game.ball.r + 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ball.x = game.p2.x - game.ball.r - 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>playSound('bounce');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>spawnSparks(game.ball.x, game.ball.y, paddle.color, paddle === game.p2);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Trigger 10-Rally Fever mode!</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.rallyCount === 10 &amp;&amp; !game.isFireMode) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.isFireMode = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>playSound('fever');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.screenShake = 25;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('fever-frame').className = `absolute inset-0 pointer-events-none border-4 rounded-2xl ${themes[game.theme].feverFrame} fever-border-active transition-all`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkVictory() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateScoreDOM();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.p1Score &gt;= 10 || game.p2Score &gt;= 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let winnerText = "";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (game.p1Score &gt;= 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>winnerText = "PLAYER 1 WIN!";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (AI_SPEED_FACTOR === 1.0) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>winnerText = "기명이 똥구 압승! 🍑💨";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else if (AI_SPEED_FACTOR === 0.52) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>winnerText = "기명이 승리! 💩";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>winnerText = "PLAYER 2 WIN!";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.state = 'over';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('overlay-title').innerText = winnerText;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (AI_SPEED_FACTOR === 1.0) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('overlay-msg').innerText = "🍑 똥꼬의 강력한 방귀 아우라 앞에 당신은 무참히 짓밟혔습니다! 절대 이길 수 없는 존재입니다.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (AI_SPEED_FACTOR === 0.52) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('overlay-msg').innerText = "지독한 똥냄새를 극복하지 못했습니다! 다시 도전하시겠습니까?";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('overlay-msg').innerText = "영광스러운 챔피언 트로피를 차지하셨습니다! 다시 전장으로 도전하시겠습니까?";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('overlay-btn-action').className = "px-5 py-2.5 bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-black text-xs rounded-xl hover:from-yellow-300 hover:to-amber-400 transition-all uppercase";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('game-overlay-state').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resetRound();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function spawnSparks(x, y, color, isP2Hit) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const count = game.isFireMode ? 25 : 12;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// If "Gi-myeong's Butt" (unwinnable) hits the ball -&gt; massive explosive屁/屁 butt explosion!</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isP2Hit &amp;&amp; game.mode === 'pve' &amp;&amp; AI_SPEED_FACTOR === 1.0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.screenShake = 40; // Mega shake!</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Spawn crazy amount of Butt/Poop/Fart emojis</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const crazyCount = game.isFireMode ? 20 : 12;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 0; i &lt; crazyCount; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const angle = Math.PI + (Math.random() - 0.5) * 1.8;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const spd = Math.random() * 8 + 4;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const emojis = ['🍑', '💩', '💨'];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>x: x,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>y: y,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dx: Math.cos(angle) * spd,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dy: Math.sin(angle) * spd,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>size: Math.random() * 18 + 14,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>isEmoji: true,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>emoji: emojis[Math.floor(Math.random() * emojis.length)],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>alpha: 1.0,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>decay: Math.random() * 0.015 + 0.01</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// If "Gi-myeong's Poop" mode hits</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (isP2Hit &amp;&amp; game.mode === 'pve' &amp;&amp; AI_SPEED_FACTOR === 0.52) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const poopCount = game.isFireMode ? 10 : 5;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 0; i &lt; poopCount; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const angle = Math.PI + (Math.random() - 0.5) * 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const spd = Math.random() * 5 + 3;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>x: x,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>y: y,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dx: Math.cos(angle) * spd,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dy: Math.sin(angle) * spd,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>size: Math.random() * 14 + 12,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>isEmoji: true,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>emoji: '💩',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>alpha: 1.0,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>decay: Math.random() * 0.02 + 0.01</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; count; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const angle = Math.random() * Math.PI * 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const spd = Math.random() * 6 + 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>x: x,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>y: y,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>dx: Math.cos(angle) * spd,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>dy: Math.sin(angle) * spd,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>r: Math.random() * 4 + 1.5,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>color: color,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alpha: 1.0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>decay: Math.random() * 0.03 + 0.015,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isEmoji: false</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.theme === 'rain') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ripples.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>x: x,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>y: y,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>r: 5,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>maxR: Math.random() * 30 + 20,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alpha: 0.9,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>color: color</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function triggerWallFlashSpark(x, y) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const count = game.isFireMode ? 10 : 5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = 0; i &lt; count; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>x: x,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>y: y,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>dx: (Math.random() - 0.5) * 4,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>dy: (y === 0) ? (Math.random() * 3) : -(Math.random() * 3),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>r: Math.random() * 3 + 1,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>color: themes[game.theme].feverColor,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>alpha: 0.8,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>decay: 0.02,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isEmoji: false</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateWeatherEnvironment(dt) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const th = themes[game.theme];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 1. Rain drops</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.theme === 'rain') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (Math.random() &lt; (game.isFireMode ? 0.8 : 0.4)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.weatherParticles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>x: Math.random() * baseWidth,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>y: -10,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dy: Math.random() * 10 + 10,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dx: (Math.random() - 0.3) * 2,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>length: Math.random() * 20 + 10,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>type: 'drop'</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = game.ripples.length - 1; i &gt;= 0; i--) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const r = game.ripples[i];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>r.r += 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>r.alpha -= 0.03;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (r.alpha &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.ripples.splice(i, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 2. Forest leaves</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (game.theme === 'forest') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (Math.random() &lt; (game.isFireMode ? 0.3 : 0.1)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.weatherParticles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>x: -20,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>y: Math.random() * baseHeight,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dx: Math.random() * 2 + 1,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dy: (Math.random() - 0.5) * 1,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>r: Math.random() * 4 + 3,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>angle: Math.random() * Math.PI,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>rotSpeed: (Math.random() - 0.5) * 0.05,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>type: 'leaf',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>color: ['#10b981', '#059669', '#047857', '#34d399'][Math.floor(Math.random() * 4)]</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// 3. Lightning triggers</p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (game.theme === 'lightning') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (game.isFireMode &amp;&amp; Math.random() &lt; 0.03) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>createLightningBolt();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update standard weather array</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let i = game.weatherParticles.length - 1; i &gt;= 0; i--) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const wp = game.weatherParticles[i];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (wp.type === 'drop') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>wp.y += wp.dy;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>wp.x += wp.dx;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (wp.y &gt; baseHeight) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (Math.random() &lt; 0.15) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>game.ripples.push({</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>x: wp.x,</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>y: baseHeight,</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>r: 2,</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>maxR: Math.random() * 15 + 5,</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>alpha: 0.6,</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>color: '#60a5fa'</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.weatherParticles.splice(i, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (wp.type === 'leaf') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>wp.x += wp.dx;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>wp.y += wp.dy;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>wp.angle += wp.rotSpeed;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (wp.x &gt; baseWidth + 20) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.weatherParticles.splice(i, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function createLightningBolt() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const startX = Math.random() * baseWidth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const points = [{ x: startX, y: 0 }];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let curY = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let curX = startX;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>while (curY &lt; baseHeight) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>curY += Math.random() * 45 + 15;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>curX += (Math.random() - 0.5) * 60;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>points.push({ x: curX, y: curY });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.lightningBolts.push({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>points: points,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alpha: 1.0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>width: Math.random() * 3 + 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function draw() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.save();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Screen Shake rendering modifiers</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.screenShake &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dx = (Math.random() - 0.5) * game.screenShake;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const dy = (Math.random() - 0.5) * game.screenShake;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.translate(dx, dy);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const th = themes[game.theme];</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Background</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = game.isFireMode ? th.feverBg : th.bg;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillRect(0, 0, baseWidth, baseHeight);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Draw center decorations (Korea Flag background details)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>drawBackgroundThematics();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Rain Ripples</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.theme === 'rain') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.ripples.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.strokeStyle = r.color;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.globalAlpha = r.alpha;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineWidth = 1.5;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.ellipse(r.x, r.y, r.r, r.r * 0.4, 0, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.globalAlpha = 1.0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Weather Particles</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.weatherParticles.forEach(wp =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (wp.type === 'drop') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.strokeStyle = '#60a5fa';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineWidth = 1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.globalAlpha = 0.4;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.moveTo(wp.x, wp.y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineTo(wp.x + wp.dx, wp.y + wp.length);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else if (wp.type === 'leaf') {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.translate(wp.x, wp.y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.rotate(wp.angle);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = wp.color;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.globalAlpha = 0.7;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.ellipse(0, 0, wp.r, wp.r * 0.5, 0, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.globalAlpha = 1.0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Lightning Bolt overlays</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.theme === 'lightning' &amp;&amp; game.lightningBolts.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>game.lightningBolts.forEach((bolt, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.strokeStyle = '#ffffff';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.shadowColor = '#bd00ff';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.shadowBlur = 15;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.globalAlpha = bolt.alpha;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineWidth = bolt.width;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.moveTo(bolt.points[0].x, bolt.points[0].y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>for (let i = 1; i &lt; bolt.points.length; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ctx.lineTo(bolt.points[i].x, bolt.points[i].y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>bolt.alpha -= 0.08;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (bolt.alpha &lt;= 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>game.lightningBolts.splice(idx, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.shadowBlur = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.globalAlpha = 1.0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Ball Trail path</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (trailHistory.length &gt; 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let i = 0; i &lt; trailHistory.length - 1; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const ratio = i / trailHistory.length;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.globalAlpha = ratio * 0.4;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = game.isFireMode ? '#ea580c' : th.trailColor;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const tr = game.isFireMode ? (game.ball.r * (ratio * 1.3)) : (game.ball.r * ratio);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.arc(trailHistory[i].x, trailHistory[i].y, tr, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Draw Paddles</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.shadowBlur = 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = game.p1.color;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.shadowColor = game.p1.color;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.roundRect(game.p1.x, game.p1.y, game.p1.w, game.p1.h, 6);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Right Paddle P2 (Special "똥구 🍑" rendering if selected)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = game.p2.color;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.shadowColor = game.p2.color;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.roundRect(game.p2.x, game.p2.y, game.p2.w, game.p2.h, 6);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (AI_SPEED_FACTOR === 1.0 &amp;&amp; game.mode === 'pve') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Overlay funny 🍑/💩 icons on the AI butt paddle</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.font = '13px serif';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.textAlign = 'center';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.textBaseline = 'middle';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Draw 🍑 in middle of paddle</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillText('🍑', game.p2.x + game.p2.w/2, game.p2.y + game.p2.h/2 - 15);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillText('💩', game.p2.x + game.p2.w/2, game.p2.y + game.p2.h/2 + 15);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Draw Ball</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.shadowBlur = 15;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.isFireMode) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#facc15';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.shadowColor = '#f97316';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (Math.random() &lt; 0.6) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>game.particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>x: game.ball.x,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>y: game.ball.y,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dx: (Math.random() - 0.5) * 3 - (game.ball.dx * 0.15),</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>dy: (Math.random() - 0.5) * 3 - (game.ball.dy * 0.15),</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>r: Math.random() * 5 + 2,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>color: ['#ef4444', '#f97316', '#facc15'][Math.floor(Math.random() * 3)],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>alpha: 0.9,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>decay: 0.03,</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>isEmoji: false</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = game.ball.color;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.shadowColor = th.feverColor;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.arc(game.ball.x, game.ball.y, game.ball.r, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fill();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.shadowBlur = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Draw standard &amp; emoji particles</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.particles.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (p.isEmoji) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.globalAlpha = p.alpha;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.font = `${p.size}px serif`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.textAlign = 'center';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.textBaseline = 'middle';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillText(p.emoji, p.x, p.y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = p.color;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.globalAlpha = p.alpha;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.globalAlpha = 1.0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Draw floating taunt texts (Unwinnable mode)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>game.floatingTexts.forEach(ft =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.globalAlpha = ft.alpha;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = ft.color;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.font = `black ${ft.scale * 12}px Inter`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.textAlign = 'center';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.shadowColor = 'rgba(0,0,0,0.8)';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.shadowBlur = 4;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillText(ft.text, ft.x, ft.y);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Draw center dashboard metrics</p>
+<p class="p1"><span class="Apple-converted-space">            </span>drawCentralRallyCounter();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function drawBackgroundThematics() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Draw central network line</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.lineWidth = 4;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.setLineDash([12, 16]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.moveTo(baseWidth / 2, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.lineTo(baseWidth / 2, baseHeight);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.setLineDash([]); // Reset</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Special Aesthetic: South Korea Flag background</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.theme === 'korea') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const centerX = baseWidth / 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const centerY = baseHeight / 2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const r = 110; // Taegeuk central radius</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.globalAlpha = game.isFireMode ? 0.16 : 0.07;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.strokeStyle = '#ffffff';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// --- 1. Central Taegeuk Swirl ---</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.translate(centerX, centerY);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.rotate(30 * Math.PI / 180); // Diagonal alignment</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#ef4444';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.arc(0, 0, r, Math.PI, 0, false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#3b82f6';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.arc(0, 0, r, 0, Math.PI, false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#3b82f6';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.arc(-r/2, 0, r/2, 0, Math.PI, false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#ef4444';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.arc(r/2, 0, r/2, Math.PI, 0, false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.restore();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// --- 2. Four Trigrams (Geon, Gam, Ri, Gon) ---</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const drawTrigram = (tx, ty, angle, bars) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.translate(tx, ty);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.rotate(angle);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = '#ffffff';</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const barW = 8;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const barH = 50;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const gap = 6;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>bars.forEach((type, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const offsetX = (idx - 1) * (barW + gap);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (type === 'solid') {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>ctx.fillRect(offsetX - barW/2, -barH/2, barW, barH);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>} else if (type === 'split') {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const splitH = (barH - gap) / 2;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>ctx.fillRect(offsetX - barW/2, -barH/2, barW, splitH);</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>ctx.fillRect(offsetX - barW/2, gap/2, barW, splitH);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const trigramDistance = r * 1.8;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const diagAngle = Math.atan2(baseHeight, baseWidth);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Geon (☰) - Top-Left</p>
+<p class="p1"><span class="Apple-converted-space">                </span>drawTrigram(</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>centerX - Math.cos(diagAngle) * trigramDistance,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>centerY - Math.sin(diagAngle) * trigramDistance,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>diagAngle + Math.PI/2,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['solid', 'solid', 'solid']</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Ri (☲) - Bottom-Left</p>
+<p class="p1"><span class="Apple-converted-space">                </span>drawTrigram(</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>centerX - Math.cos(diagAngle) * trigramDistance,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>centerY + Math.sin(diagAngle) * trigramDistance,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>-diagAngle + Math.PI/2,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['solid', 'split', 'solid']</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Gam (☵) - Top-Right</p>
+<p class="p1"><span class="Apple-converted-space">                </span>drawTrigram(</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>centerX + Math.cos(diagAngle) * trigramDistance,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>centerY - Math.sin(diagAngle) * trigramDistance,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>-diagAngle + Math.PI/2,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['split', 'solid', 'split']</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Gon (☷) - Bottom-Right</p>
+<p class="p1"><span class="Apple-converted-space">                </span>drawTrigram(</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>centerX + Math.cos(diagAngle) * trigramDistance,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>centerY + Math.sin(diagAngle) * trigramDistance,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>diagAngle + Math.PI/2,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>['split', 'split', 'split']</p>
+<p class="p1"><span class="Apple-converted-space">                </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function drawCentralRallyCounter() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.textAlign = 'center';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.textBaseline = 'middle';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (game.isFireMode) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#ea580c';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.font = '900 120px Inter';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.globalAlpha = 0.08;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillText("FIRE", baseWidth / 2, baseHeight / 2 - 35);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#facc15';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.font = 'bold 16px Inter';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.globalAlpha = 0.9;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillText("🔥 파이어 모드 활성화 🔥", baseWidth / 2, baseHeight / 2 + 55);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#ffffff';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.font = '900 100px Inter';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.globalAlpha = 0.04;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillText(String(game.rallyCount), baseWidth / 2, baseHeight / 2 - 20);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = game.isFireMode ? '#facc15' : 'rgba(255, 255, 255, 0.4)';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.font = '900 12px Inter';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.globalAlpha = 1.0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillText(`RALLY: ${game.rallyCount}`, baseWidth / 2, 35);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function gameLoop(time) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!lastTime) lastTime = time;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const dt = time - lastTime;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>lastTime = time;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>update(dt);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>requestAnimationFrame(gameLoop);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.onload = function () {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>applyThemeChanges();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>requestAnimationFrame(gameLoop);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
